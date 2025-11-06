@@ -1,0 +1,136 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo - Clique Rápido!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #222;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    #game-area {
+      position: relative;
+      margin: 30px auto;
+      width: 500px;
+      height: 400px;
+      background-color: #333;
+      border: 3px solid #fff;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    #square {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background-color: red;
+      display: none;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.2s;
+    }
+
+    #square:hover {
+      background-color: #ff5555;
+    }
+
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    #start-btn {
+      background-color: limegreen;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.2s;
+    }
+
+    #start-btn:hover {
+      background-color: green;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Jogo: Clique Rápido!</h1>
+  <p>Clique no quadrado vermelho antes que ele desapareça!</p>
+
+  <div id="game-area">
+    <div id="square"></div>
+  </div>
+
+  <div id="score">Pontuação: 0</div>
+  <button id="start-btn">Iniciar Jogo</button>
+
+  <script>
+    const square = document.getElementById('square');
+    const scoreDisplay = document.getElementById('score');
+    const startBtn = document.getElementById('start-btn');
+    const gameArea = document.getElementById('game-area');
+
+    let score = 0;
+    let gameActive = false;
+    let timeoutId;
+
+    function randomPosition() {
+      const maxX = gameArea.clientWidth - 50;
+      const maxY = gameArea.clientHeight - 50;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      square.style.left = `${x}px`;
+      square.style.top = `${y}px`;
+    }
+
+    function showSquare() {
+      if (!gameActive) return;
+      randomPosition();
+      square.style.display = 'block';
+      timeoutId = setTimeout(() => {
+        square.style.display = 'none';
+        endGame();
+      }, 1000);
+    }
+
+    function startGame() {
+      score = 0;
+      gameActive = true;
+      scoreDisplay.textContent = `Pontuação: ${score}`;
+      startBtn.disabled = true;
+      showSquare();
+    }
+
+    function endGame() {
+      gameActive = false;
+      clearTimeout(timeoutId);
+      square.style.display = 'none';
+      alert(`Fim de jogo! Sua pontuação foi: ${score}`);
+      startBtn.disabled = false;
+    }
+
+    square.addEventListener('click', () => {
+      if (!gameActive) return;
+      score++;
+      scoreDisplay.textContent = `Pontuação: ${score}`;
+      square.style.display = 'none';
+      clearTimeout(timeoutId);
+      setTimeout(showSquare, 400);
+    });
+
+    startBtn.addEventListener('click', startGame);
+  </script>
+</body>
+</html>
